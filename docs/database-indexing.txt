@@ -1,0 +1,11 @@
+Database Indexing Explained
+
+A database index is a data structure that helps the database find rows quickly, the same way the index at the back of a book helps a reader find a topic without reading every page. Without an index, the database performs a full table scan and checks every row one by one.
+
+Most relational databases build indexes as a B-tree. A B-tree keeps keys sorted in a balanced tree of pages, so the database can locate any key by walking from the root down to a leaf page in a small number of steps. A B-tree index speeds up equality lookups, range queries, and ORDER BY sorting on the indexed column.
+
+A covering index includes every column a query needs, so the database answers the query from the index alone and never visits the table itself. Covering indexes make frequent read queries very fast at the cost of extra storage.
+
+Indexes are not free. Every index must be updated whenever a row is inserted, updated, or deleted, so too many indexes slow down writes. A good rule is to index the columns used in WHERE clauses and joins on large tables, and to drop indexes that no query uses.
+
+A composite index covers several columns in a fixed order. The order matters: a composite index on (last_name, first_name) helps queries that filter on last_name, or on both columns, but it does not help a query that filters only on first_name.
