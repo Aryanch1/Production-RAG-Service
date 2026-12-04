@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "production-rag-service"
+version = "1.0.0"
+description = "Offline-first production RAG service: ingestion, TF-IDF retrieval, cited answers, Flask API, CLI, and eval harness."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Aryanmouli Cherupalli" }]
+requires-python = ">=3.10"
+dependencies = [
+    "flask>=3.0",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+hosted = ["google-genai", "pinecone"]
+
+[project.scripts]
+rag = "rag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
